@@ -12,7 +12,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Percayai header X-Forwarded-* dari reverse proxy/tunnel (mis. Cloudflare Tunnel, ngrok)
+        // agar URL aset & form mengikuti https dan host publik, bukan http://localhost.
+        $middleware->trustProxies(at: '*');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
