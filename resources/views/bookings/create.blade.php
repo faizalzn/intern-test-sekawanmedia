@@ -15,7 +15,7 @@
             @foreach($vehicles as $v)
                 <option value="{{ $v->id }}" @selected(old('vehicle_id') == $v->id) @disabled($v->isServiceOverdue())>
                     {{ $v->label() }} ({{ \App\Models\Vehicle::TYPES[$v->type] }}, {{ \App\Models\Vehicle::OWNERSHIPS[$v->ownership] }}) — {{ $v->region->name }}
-                    @if($v->isServiceOverdue()) ⛔ lewat jadwal service @elseif($v->isServiceDueSoon()) ⚠ service {{ $v->next_service_at->translatedFormat('d M') }} @endif
+                    @if($v->isServiceOverdue()) [lewat jadwal service] @elseif($v->isServiceDueSoon()) [service {{ $v->next_service_at->translatedFormat('d M') }}] @endif
                 </option>
             @endforeach
         </select>

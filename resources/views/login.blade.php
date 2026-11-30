@@ -2,7 +2,7 @@
 @section('title', 'Login')
 @section('content')
 <div class="max-w-sm mx-auto mt-16 bg-white p-6 rounded-xl shadow">
-    <h1 class="text-xl font-bold mb-1">🚙 NikelFleet</h1>
+    <h1 class="text-xl font-bold tracking-tight mb-1">NikelFleet</h1>
     <p class="text-sm text-slate-500 mb-6">Sistem Pemesanan Kendaraan</p>
     <form method="POST" action="{{ url('/login') }}" class="space-y-4">@csrf
         <div>

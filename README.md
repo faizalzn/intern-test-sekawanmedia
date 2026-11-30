@@ -57,7 +57,7 @@ Kendaraan **B 1234 NK** sengaja dibuat melewati jadwal service untuk mendemokan 
 
 ## Panduan Penggunaan
 
-> 📘 **Untuk penguji:** [docs/USER_MANUAL.md](docs/USER_MANUAL.md) berisi skenario uji langkah demi langkah (dipetakan ke setiap ketentuan soal) lengkap dengan screenshot.
+> **Untuk penguji:** [docs/USER_MANUAL.md](docs/USER_MANUAL.md) berisi skenario uji langkah demi langkah (dipetakan ke setiap ketentuan soal) lengkap dengan screenshot.
 
 **Admin**
 1. Login sebagai `admin@nikel.test`.
@@ -65,7 +65,7 @@ Kendaraan **B 1234 NK** sengaja dibuat melewati jadwal service untuk mendemokan 
 3. Pilih **pihak yang menyetujui** per level. Minimal 2 level; tombol **+ Level** untuk menambah. Urutan menentukan jenjang.
 4. Simpan. Status pemesanan `Menunggu`. Sistem menolak jika:
    - kendaraan/driver sudah terpakai di rentang waktu yang sama, atau
-   - kendaraan sudah melewati jadwal service sebelum tanggal berangkat (ditandai ⛔ di pilihan kendaraan; ⚠ jika service ≤ 14 hari).
+   - kendaraan sudah melewati jadwal service sebelum tanggal berangkat (ditandai "[lewat jadwal service]" dan tidak bisa dipilih; kendaraan dengan service ≤ 14 hari ditandai "[service tgl]").
 5. **Kendaraan**: tambah/ubah/hapus kendaraan, filter jenis & kepemilikan. Halaman detail menampilkan total pemakaian, jarak, BBM, grafik pemakaian & konsumsi BBM 12 bulan, riwayat pemakaian, dan riwayat service. Form **Catat Service** memperbarui jadwal service berikutnya (membuka kembali kendaraan yang terblokir).
 6. **Driver**: tambah/ubah/hapus driver, lihat total tugas & tugas berikutnya. Kendaraan/driver yang sudah punya riwayat pemesanan tidak bisa dihapus.
 7. **Laporan**: pilih periode dan status → **Tampilkan** atau **Export Excel** (.xlsx).

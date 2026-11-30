@@ -10,7 +10,7 @@
             @foreach(\App\Models\Booking::STATUSES as $k => $v)<option value="{{ $k }}" @selected(request('status') == $k)>{{ $v }}</option>@endforeach
         </select></div>
     <button class="bg-slate-700 text-white rounded px-4 py-1.5">Tampilkan</button>
-    <button formaction="{{ route('reports.export') }}" class="bg-emerald-700 hover:bg-emerald-800 text-white rounded px-4 py-1.5">⬇ Export Excel</button>
+    <button formaction="{{ route('reports.export') }}" class="bg-emerald-700 hover:bg-emerald-800 text-white rounded px-4 py-1.5">Export Excel</button>
 </form>
 @if($errors->any())<div class="mb-4 p-3 rounded bg-red-100 text-red-800 text-sm">{{ $errors->first() }}</div>@endif
 <div class="bg-white rounded-xl shadow overflow-x-auto">

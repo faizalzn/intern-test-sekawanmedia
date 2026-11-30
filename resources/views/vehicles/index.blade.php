@@ -28,7 +28,7 @@
             <td class="p-3">{{ \App\Models\Vehicle::OWNERSHIPS[$v->ownership] }}@if($v->rental_company)<br><span class="text-xs text-slate-500">{{ $v->rental_company }}</span>@endif</td>
             <td class="p-3">{{ $v->region->name }}</td>
             <td class="p-3 whitespace-nowrap">{{ angka($v->fuel_ratio, 2) }} km/L</td>
-            <td class="p-3">{{ $v->bookings_count }}×</td>
+            <td class="p-3">{{ $v->bookings_count }} kali</td>
             <td class="p-3 whitespace-nowrap">{{ angka($v->bookings_sum_fuel_liters ?? 0, 1) }} L</td>
             <td class="p-3">@include('partials.service', ['v' => $v])</td>
             <td class="p-3"><a href="{{ route('vehicles.edit', $v) }}" class="text-slate-600 hover:underline">Ubah</a></td>

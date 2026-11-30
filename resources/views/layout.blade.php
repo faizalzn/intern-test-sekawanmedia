@@ -10,9 +10,11 @@
 @auth
 <nav class="bg-emerald-800 text-white">
     <div class="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-between gap-2 py-3">
-        <a href="{{ route('dashboard') }}" class="font-bold">🚙 NikelFleet</a>
+        <a href="{{ route('dashboard') }}" class="font-bold tracking-tight">NikelFleet</a>
         <input type="checkbox" id="nav" class="peer hidden">
-        <label for="nav" class="md:hidden cursor-pointer px-2" aria-label="Menu">☰</label>
+        <label for="nav" class="md:hidden cursor-pointer p-1 rounded hover:bg-emerald-700" aria-label="Menu">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </label>
         <div class="hidden peer-checked:flex md:flex flex-col md:flex-row w-full md:w-auto gap-1 md:gap-4 text-sm">
             @php($links = ['dashboard' => 'Dashboard', 'bookings.index' => 'Pemesanan', 'approvals.index' => 'Persetujuan'])
             @can('admin') @php($links += ['vehicles.index' => 'Kendaraan', 'drivers.index' => 'Driver', 'reports.index' => 'Laporan', 'logs' => 'Log']) @endcan

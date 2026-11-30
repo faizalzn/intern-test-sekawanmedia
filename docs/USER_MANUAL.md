@@ -57,7 +57,7 @@ Data contoh sudah tersedia setelah `php artisan migrate --seed` (64 pemesanan, 4
 
 1. Menu **Pemesanan → + Pemesanan Baru**.
 2. Isi nama pegawai, tujuan, keperluan.
-3. Pilih **Kendaraan** dan **Driver**. Perhatikan kendaraan **B 1234 NK** bertanda ⛔ (lewat jadwal service) sehingga tidak bisa dipilih.
+3. Pilih **Kendaraan** dan **Driver**. Perhatikan kendaraan **B 1234 NK** bertanda **[lewat jadwal service]** sehingga tidak bisa dipilih.
 4. Isi waktu mulai & selesai (≥ hari ini), estimasi jarak (opsional → estimasi BBM dihitung otomatis).
 5. Pada **Pihak yang Menyetujui**, pilih Level 1 = Budi Santoso (Supervisor), Level 2 = Siti Rahma (Manager). Klik **+ Level** untuk menambah Level 3 = Andi Wijaya (GM).
 6. **Simpan** → diarahkan ke detail pemesanan berstatus **Menunggu** dengan alur persetujuan per level.
@@ -117,7 +117,7 @@ Data contoh siap uji tanpa membuat pemesanan baru:
 
 ### Tampilan mobile
 
-Semua halaman responsif; menu diringkas menjadi tombol ☰.
+Semua halaman responsif; menu diringkas menjadi tombol menu (tiga garis) di kanan atas.
 
 <p>
   <img src="screenshots/10-mobile-dashboard.png" alt="Dashboard mobile" width="260">

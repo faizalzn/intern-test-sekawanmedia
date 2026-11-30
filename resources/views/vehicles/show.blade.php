@@ -14,7 +14,7 @@
 
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
     @foreach([
-        'Total Pemakaian' => $stats['trips'].'×',
+        'Total Pemakaian' => $stats['trips'].' kali',
         'Total Jarak' => angka($stats['km']).' km',
         'Total BBM' => angka($stats['fuel'], 1).' L',
         'Terakhir Dipakai' => $stats['last_used'] ? \Illuminate\Support\Carbon::parse($stats['last_used'])->translatedFormat('d M Y') : '-',
