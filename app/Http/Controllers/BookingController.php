@@ -53,7 +53,7 @@ class BookingController extends Controller
         if ($vehicle->isServiceOverdue($data['start_at'])) {
             ActivityLog::record('booking_service_due', "Pemesanan ditolak sistem: {$vehicle->label()} jatuh tempo service {$vehicle->next_service_at->toDateString()} sebelum {$data['start_at']}");
 
-            return back()->withInput()->withErrors(['vehicle_id' => "Kendaraan {$vehicle->plate_number} jatuh tempo service pada {$vehicle->next_service_at->format('d M Y')}. Catat service terlebih dahulu di menu Kendaraan."]);
+            return back()->withInput()->withErrors(['vehicle_id' => "Kendaraan {$vehicle->plate_number} jatuh tempo service pada {$vehicle->next_service_at->translatedFormat('d M Y')}. Catat service terlebih dahulu di menu Kendaraan."]);
         }
 
         foreach (['vehicle_id' => 'Kendaraan sudah dipesan', 'driver_id' => 'Driver sudah bertugas'] as $col => $msg) {

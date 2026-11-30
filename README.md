@@ -12,6 +12,8 @@ Technical Test Fullstack Developer (Intern). Web app pemesanan kendaraan perusah
 | Export Excel | phpoffice/phpspreadsheet 5.12 |
 | UI | Tailwind CSS 4.3 + Chart.js 4.6, dibundel dengan Vite 8 |
 
+Bahasa antarmuka Indonesia (`APP_LOCALE=id`): pesan validasi, pagination, nama bulan, dan format angka (1.234,5). File bahasa ada di `lang/`.
+
 Aset frontend hasil build (`public/build`) sudah disertakan, jadi aplikasi bisa langsung dijalankan **tanpa Node.js dan tanpa koneksi internet**. Node.js (20.19+ / 22.12+) hanya diperlukan jika ingin mengubah CSS/JS.
 
 ## Akun Login

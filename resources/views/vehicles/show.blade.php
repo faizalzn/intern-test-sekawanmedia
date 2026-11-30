@@ -6,7 +6,7 @@
         <h1 class="text-2xl font-bold">{{ $vehicle->plate_number }} <span class="font-normal text-slate-500">· {{ $vehicle->name }}</span></h1>
         <p class="text-sm text-slate-500">
             {{ \App\Models\Vehicle::TYPES[$vehicle->type] }} · {{ \App\Models\Vehicle::OWNERSHIPS[$vehicle->ownership] }}@if($vehicle->rental_company) ({{ $vehicle->rental_company }})@endif
-            · {{ $vehicle->region->name }} · {{ (float) $vehicle->fuel_ratio }} km/L
+            · {{ $vehicle->region->name }} · {{ angka($vehicle->fuel_ratio, 2) }} km/L
         </p>
     </div>
     <a href="{{ route('vehicles.edit', $vehicle) }}" class="px-4 py-2 rounded border bg-white hover:bg-slate-50">Ubah Data</a>
@@ -15,9 +15,9 @@
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
     @foreach([
         'Total Pemakaian' => $stats['trips'].'×',
-        'Total Jarak' => number_format($stats['km']).' km',
-        'Total BBM' => number_format($stats['fuel'], 1).' L',
-        'Terakhir Dipakai' => $stats['last_used'] ? \Illuminate\Support\Carbon::parse($stats['last_used'])->format('d M Y') : '-',
+        'Total Jarak' => angka($stats['km']).' km',
+        'Total BBM' => angka($stats['fuel'], 1).' L',
+        'Terakhir Dipakai' => $stats['last_used'] ? \Illuminate\Support\Carbon::parse($stats['last_used'])->translatedFormat('d M Y') : '-',
     ] as $k => $v)
         <div class="bg-white rounded-xl shadow p-4"><p class="text-xs text-slate-500">{{ $k }}</p><p class="text-2xl font-bold">{{ $v }}</p></div>
     @endforeach
@@ -31,7 +31,7 @@
     <div class="bg-white rounded-xl shadow p-4">
         <h2 class="font-semibold mb-2">Jadwal Service</h2>
         <dl class="text-sm grid grid-cols-2 gap-2 mb-4">
-            <dt class="text-slate-500">Terakhir</dt><dd>{{ $vehicle->last_service_at?->format('d M Y') ?? '-' }}</dd>
+            <dt class="text-slate-500">Terakhir</dt><dd>{{ $vehicle->last_service_at?->translatedFormat('d M Y') ?? '-' }}</dd>
             <dt class="text-slate-500">Berikutnya</dt><dd>@include('partials.service', ['v' => $vehicle])</dd>
         </dl>
         <h3 class="text-sm font-semibold mb-2">Catat Service</h3>
@@ -59,7 +59,7 @@
                 <tr class="border-t"><td class="p-3"><a href="{{ route('bookings.show', $b) }}" class="text-emerald-700 hover:underline">{{ $b->code }}</a></td>
                     <td class="p-3">{{ $b->employee_name }}</td><td class="p-3">{{ $b->driver->name }}</td>
                     <td class="p-3 whitespace-nowrap">{{ $b->start_at->format('d/m/y H:i') }}</td>
-                    <td class="p-3 whitespace-nowrap">{{ $b->distance_km ?? '-' }} km</td><td class="p-3 whitespace-nowrap">{{ $b->fuel_liters ?? '-' }} L</td>
+                    <td class="p-3 whitespace-nowrap">{{ angka($b->distance_km) }} km</td><td class="p-3 whitespace-nowrap">{{ angka($b->fuel_liters, 2) }} L</td>
                     <td class="p-3">@include('partials.status', ['s' => $b->status])</td></tr>
             @empty <tr><td colspan="7" class="p-4 text-center text-slate-500">Belum pernah dipakai.</td></tr>
             @endforelse
@@ -72,10 +72,10 @@
         <ol class="space-y-3 text-sm">
             @forelse($vehicle->services as $s)
                 <li class="border-l-2 border-emerald-600 pl-3">
-                    <p class="font-medium">{{ $s->serviced_at->format('d M Y') }} — {{ $s->description }}</p>
+                    <p class="font-medium">{{ $s->serviced_at->translatedFormat('d M Y') }} — {{ $s->description }}</p>
                     <p class="text-xs text-slate-500">
-                        Berikutnya {{ $s->next_service_at->format('d M Y') }}
-                        @if($s->cost) · Rp {{ number_format($s->cost, 0, ',', '.') }} @endif
+                        Berikutnya {{ $s->next_service_at->translatedFormat('d M Y') }}
+                        @if($s->cost) · Rp {{ angka($s->cost) }} @endif
                         @if($s->creator) · oleh {{ $s->creator->name }} @endif
                     </p>
                 </li>

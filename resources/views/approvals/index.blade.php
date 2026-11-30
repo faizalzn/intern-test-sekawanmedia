@@ -11,7 +11,7 @@
             @include('partials.status', ['s' => $a->status])
         </div>
         <p class="text-sm mt-1">{{ $b->employee_name }} → {{ $b->destination }}</p>
-        <p class="text-xs text-slate-500">{{ $b->vehicle->plate_number }} · {{ $b->driver->name }} · {{ $b->start_at->format('d M Y H:i') }}</p>
+        <p class="text-xs text-slate-500">{{ $b->vehicle->plate_number }} · {{ $b->driver->name }} · {{ $b->start_at->translatedFormat('d M Y H:i') }}</p>
         <p class="text-xs mt-1">Level {{ $a->level }} dari {{ $b->approvals->count() }} · Booking: @include('partials.status', ['s' => $b->status])</p>
         @if($a->isActionable())
             @include('approvals.form', ['a' => $a])

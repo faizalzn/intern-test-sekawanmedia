@@ -6,6 +6,7 @@ use App\Models\Booking;
 use App\Models\User;
 use App\Models\Vehicle;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PhpOffice\PhpSpreadsheet\IOFactory;
 use Tests\TestCase;
 
 class BookingFlowTest extends TestCase
@@ -55,7 +56,17 @@ class BookingFlowTest extends TestCase
         foreach (['/', '/bookings', "/bookings/{$b->id}", '/approvals', '/reports', '/logs', '/bookings/create'] as $p) {
             $this->get($p)->assertOk();
         }
-        $this->get('/reports/export?from=2020-01-01&to=2030-12-31')->assertOk()->assertDownload();
+        // UI berbahasa Indonesia: pagination, nama bulan, label status
+        $this->get('/bookings')->assertSee('Menampilkan')->assertSee('Berikutnya')->assertDontSee('Showing');
+        $this->get('/')->assertSee('"Agt"', false)->assertDontSee('"Aug"', false);
+
+        $res = $this->get('/reports/export?from=2020-01-01&to=2030-12-31')->assertOk()->assertDownload();
+        $file = tempnam(sys_get_temp_dir(), 'xlsx');
+        file_put_contents($file, $res->streamedContent());
+        $sheet = IOFactory::load($file)->getActiveSheet()->toArray();
+        unlink($file);
+        $this->assertSame('Disetujui', $sheet[3][15]); // baris data pertama, kolom Status
+        $this->assertContains($sheet[3][5], ['Angkutan Orang', 'Angkutan Barang']);
         $this->assertDatabaseHas('activity_logs', ['action' => 'approval_approved']);
         $this->assertDatabaseHas('activity_logs', ['action' => 'report_exported']);
     }

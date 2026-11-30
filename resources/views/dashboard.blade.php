@@ -14,7 +14,7 @@
 @endif
 
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-    @foreach(['Total Pemesanan' => $stats['total'], 'Menunggu Persetujuan' => $stats['pending'], 'Disetujui' => $stats['approved'], 'Estimasi BBM (L)' => number_format($stats['fuel'], 1)] as $k => $v)
+    @foreach(['Total Pemesanan' => $stats['total'], 'Menunggu Persetujuan' => $stats['pending'], 'Disetujui' => $stats['approved'], 'Estimasi BBM (L)' => angka($stats['fuel'], 1)] as $k => $v)
         <div class="bg-white rounded-xl shadow p-4"><p class="text-xs text-slate-500">{{ $k }}</p><p class="text-2xl font-bold">{{ $v }}</p></div>
     @endforeach
 </div>
@@ -31,8 +31,8 @@
         <tbody>
         @forelse($serviceDue as $v)
             <tr class="border-t"><td class="py-1">{{ $v->name }}</td>
-                <td>@can('admin')<a href="{{ route('vehicles.show', $v) }}" class="text-emerald-700 hover:underline">{{ $v->plate_number }}</a>@else{{ $v->plate_number }}@endcan</td><td>{{ $v->last_service_at?->format('d M Y') }}</td>
-                <td class="{{ $v->next_service_at->isPast() ? 'text-red-600 font-semibold' : '' }}">{{ $v->next_service_at->format('d M Y') }}</td></tr>
+                <td>@can('admin')<a href="{{ route('vehicles.show', $v) }}" class="text-emerald-700 hover:underline">{{ $v->plate_number }}</a>@else{{ $v->plate_number }}@endcan</td><td>{{ $v->last_service_at?->translatedFormat('d M Y') }}</td>
+                <td class="{{ $v->next_service_at->isPast() ? 'text-red-600 font-semibold' : '' }}">{{ $v->next_service_at->translatedFormat('d M Y') }}</td></tr>
         @empty <tr><td colspan="4" class="py-2 text-slate-500">Tidak ada.</td></tr>
         @endforelse
         </tbody>
@@ -43,7 +43,7 @@
 @push('scripts')
 <script type="module">
 const monthly = document.getElementById('monthly'), vehicle = document.getElementById('vehicle');
-new Chart(monthly, {type: 'line', data: {labels: ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],
+new Chart(monthly, {type: 'line', data: {labels: @json($monthLabels),
     datasets: [{label: 'Pemesanan disetujui', data: @json($perMonth), borderColor: '#047857', backgroundColor: '#04785733', fill: true, tension: .3}]}});
 new Chart(vehicle, {type: 'bar', data: {labels: @json($perVehicle->map(fn ($v) => $v->plate_number)),
     datasets: [{label: 'Jumlah pemakaian', data: @json($perVehicle->pluck('bookings_count')), backgroundColor: '#047857'},

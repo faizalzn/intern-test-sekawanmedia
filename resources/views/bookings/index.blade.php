@@ -9,7 +9,7 @@
     <input name="q" value="{{ request('q') }}" placeholder="Cari kode / pegawai" aria-label="Cari" class="border rounded px-3 py-2 flex-1 min-w-40">
     <select name="status" aria-label="Status" class="border rounded px-2 py-2">
         <option value="">Semua status</option>
-        @foreach(['pending' => 'Menunggu', 'approved' => 'Disetujui', 'rejected' => 'Ditolak'] as $k => $v)<option value="{{ $k }}" @selected(request('status') == $k)>{{ $v }}</option>@endforeach
+        @foreach(\App\Models\Booking::STATUSES as $k => $v)<option value="{{ $k }}" @selected(request('status') == $k)>{{ $v }}</option>@endforeach
     </select>
     <button class="bg-slate-700 text-white rounded px-4">Filter</button>
 </form>

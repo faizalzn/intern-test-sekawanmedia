@@ -58,7 +58,7 @@ class MasterDataTest extends TestCase
         $this->actingAs($this->user('admin'));
 
         $base = ['plate_number' => 'dd 9999 xx', 'name' => 'Toyota Fortuner', 'type' => 'angkutan_orang', 'ownership' => 'sewa', 'region_id' => 1, 'fuel_ratio' => 10];
-        $this->post('/vehicles', $base)->assertSessionHasErrors('rental_company');
+        $this->post('/vehicles', $base)->assertSessionHasErrors(['rental_company' => 'Perusahaan rental wajib diisi jika kepemilikan adalah Sewa.']);
         $this->post('/vehicles', $base + ['rental_company' => 'PT Rental Baru'])->assertRedirect();
         $vehicle = Vehicle::where('plate_number', 'DD 9999 XX')->firstOrFail();
         $this->post('/vehicles', $base + ['rental_company' => 'X'])->assertSessionHasErrors('plate_number'); // plat unik

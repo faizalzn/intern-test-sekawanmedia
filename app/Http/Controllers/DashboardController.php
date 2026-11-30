@@ -6,6 +6,7 @@ use App\Models\Booking;
 use App\Models\BookingApproval;
 use App\Models\Vehicle;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 
 class DashboardController extends Controller
 {
@@ -28,6 +29,7 @@ class DashboardController extends Controller
         return view('dashboard', [
             'year' => $year,
             'perMonth' => array_values($perMonth),
+            'monthLabels' => array_map(fn ($m) => Carbon::create($year, $m, 1)->translatedFormat('M'), range(1, 12)),
             'perVehicle' => $perVehicle,
             'stats' => [
                 'total' => (clone $inYear)->count(),

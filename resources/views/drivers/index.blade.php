@@ -19,7 +19,7 @@
             <td class="p-3">{{ $d->phone ?? '-' }}</td>
             <td class="p-3">{{ $d->region->name }}</td>
             <td class="p-3">{{ $d->bookings_count }}×</td>
-            <td class="p-3 whitespace-nowrap">{{ $d->next_trip_at ? \Illuminate\Support\Carbon::parse($d->next_trip_at)->format('d M Y H:i') : '-' }}</td>
+            <td class="p-3 whitespace-nowrap">{{ $d->next_trip_at ? \Illuminate\Support\Carbon::parse($d->next_trip_at)->translatedFormat('d M Y H:i') : '-' }}</td>
             <td class="p-3"><a href="{{ route('drivers.edit', $d) }}" class="text-slate-600 hover:underline">Ubah</a></td>
         </tr>
     @empty <tr><td colspan="6" class="p-4 text-center text-slate-500">Belum ada data.</td></tr>

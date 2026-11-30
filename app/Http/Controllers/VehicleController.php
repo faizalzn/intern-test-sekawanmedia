@@ -6,6 +6,7 @@ use App\Models\ActivityLog;
 use App\Models\Region;
 use App\Models\Vehicle;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 
@@ -55,12 +56,10 @@ class VehicleController extends Controller
             }
         }
 
-        $bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-
         return view('vehicles.show', [
             'vehicle' => $vehicle,
             'monthly' => $monthly,
-            'chartLabels' => array_map(fn ($k) => $bulan[(int) substr($k, 5) - 1].' '.substr($k, 2, 2), array_keys($monthly)),
+            'chartLabels' => array_map(fn ($k) => Carbon::parse($k.'-01')->translatedFormat('M y'), array_keys($monthly)),
             'stats' => [
                 'trips' => (clone $approved)->count(),
                 'km' => (clone $approved)->sum('distance_km'),

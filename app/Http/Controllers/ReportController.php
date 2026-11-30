@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\ActivityLog;
 use App\Models\Booking;
+use App\Models\Vehicle;
 use Illuminate\Http\Request;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
@@ -46,11 +47,11 @@ class ReportController extends Controller
         foreach ($q->get() as $i => $b) {
             $rows[] = [
                 $i + 1, $b->code, $b->employee_name, $b->vehicle->name, $b->vehicle->plate_number,
-                str_replace('_', ' ', $b->vehicle->type), $b->vehicle->ownership, $b->vehicle->region->name,
+                Vehicle::TYPES[$b->vehicle->type], Vehicle::OWNERSHIPS[$b->vehicle->ownership], $b->vehicle->region->name,
                 $b->driver->name, $b->destination, $b->purpose,
                 $b->start_at->format('Y-m-d H:i'), $b->end_at->format('Y-m-d H:i'),
-                $b->distance_km, $b->fuel_liters, $b->status,
-                $b->approvals->map(fn ($a) => "L{$a->level} {$a->approver->name}: {$a->status}")->implode('; '),
+                $b->distance_km, $b->fuel_liters, Booking::STATUSES[$b->status],
+                $b->approvals->map(fn ($a) => "L{$a->level} {$a->approver->name}: ".Booking::STATUSES[$a->status])->implode('; '),
             ];
         }
         $sheet->fromArray($rows, null, 'A3');

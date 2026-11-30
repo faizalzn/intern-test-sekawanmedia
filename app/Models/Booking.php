@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Booking extends Model
 {
+    public const STATUSES = ['pending' => 'Menunggu', 'approved' => 'Disetujui', 'rejected' => 'Ditolak'];
+
     protected $guarded = ['id'];
 
     protected $casts = ['start_at' => 'datetime', 'end_at' => 'datetime'];
