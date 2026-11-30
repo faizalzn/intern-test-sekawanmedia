@@ -31,6 +31,7 @@ class ReportController extends Controller
     public function index(Request $request)
     {
         [$q, $from, $to] = $this->query($request);
+
         return view('reports.index', ['bookings' => $q->get(), 'from' => $from, 'to' => $to]);
     }
 
@@ -61,6 +62,7 @@ class ReportController extends Controller
         }
 
         ActivityLog::record('report_exported', "Export laporan $from s/d $to (".(count($rows) - 1).' baris)');
+
         return response()->streamDownload(fn () => (new Xlsx($book))->save('php://output'),
             "laporan-pemesanan-$from-$to.xlsx",
             ['Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet']);

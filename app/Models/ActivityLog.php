@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class ActivityLog extends Model
 {
     public const UPDATED_AT = null;
+
     protected $guarded = ['id'];
 
     public function user()

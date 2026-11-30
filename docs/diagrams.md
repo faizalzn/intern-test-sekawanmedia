@@ -1,6 +1,13 @@
 # Diagram
 
+Versi gambar (PNG): [Physical Data Model](img/physical-data-model.png) · [Activity Diagram](img/activity-diagram.png).
+Sumber di bawah ditulis dalam Mermaid (otomatis dirender oleh GitHub/GitLab/VS Code).
+
 ## Physical Data Model (MySQL 8.4)
+
+![Physical Data Model](img/physical-data-model.png)
+
+<details><summary>Sumber Mermaid</summary>
 
 ```mermaid
 erDiagram
@@ -13,6 +20,8 @@ erDiagram
     bookings ||--|{ booking_approvals : "booking_id"
     users ||--o{ booking_approvals : "approver_id"
     users ||--o{ activity_logs : "user_id"
+    vehicles ||--o{ vehicle_services : "vehicle_id"
+    users ||--o{ vehicle_services : "created_by"
 
     regions {
         BIGINT_UNSIGNED id PK
@@ -25,6 +34,7 @@ erDiagram
         BIGINT_UNSIGNED id PK
         VARCHAR_255 name
         VARCHAR_255 email UK
+        TIMESTAMP email_verified_at "NULL"
         ENUM role "admin|approver"
         VARCHAR_255 position "NULL"
         BIGINT_UNSIGNED region_id FK "NULL"
@@ -44,6 +54,17 @@ erDiagram
         DECIMAL_5_2 fuel_ratio "km per liter"
         DATE last_service_at "NULL"
         DATE next_service_at "NULL"
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+    vehicle_services {
+        BIGINT_UNSIGNED id PK
+        BIGINT_UNSIGNED vehicle_id FK "ON DELETE CASCADE"
+        DATE serviced_at "IDX(vehicle_id,serviced_at)"
+        VARCHAR_255 description
+        BIGINT_UNSIGNED cost "NULL, Rupiah"
+        DATE next_service_at
+        BIGINT_UNSIGNED created_by FK "NULL"
         TIMESTAMP created_at
         TIMESTAMP updated_at
     }
@@ -93,7 +114,13 @@ erDiagram
     }
 ```
 
+</details>
+
 ## Activity Diagram — Pemesanan Kendaraan
+
+![Activity Diagram](img/activity-diagram.png)
+
+<details><summary>Sumber Mermaid</summary>
 
 ```mermaid
 flowchart TD
@@ -106,12 +133,15 @@ flowchart TD
     subgraph Admin_Pool[Admin Pool]
         A2[Login] --> A3[Isi form pemesanan:<br/>pegawai, tujuan, kendaraan, driver, waktu]
         A3 --> A4[Tentukan approver level 1..N, N >= 2]
-        A4 --> D1{Valid & kendaraan/driver<br/>tersedia?}
-        D1 -- Tidak --> A3
+        A4 --> D0{Data valid?}
+        D0 -- Tidak --> A3
+        D0 -- Ya --> DS{Kendaraan lewat<br/>jadwal service?}
+        DS -- Tidak --> D1{Kendaraan & driver<br/>bebas di jadwal itu?}
         D1 -- Ya --> A5[Simpan: status booking = pending,<br/>buat approval per level]
     end
 
     subgraph Sistem
+        LX[(Catat log penolakan:<br/>booking_service_due /<br/>booking_conflict)]
         L1[(Catat log)]
         N1[Tampilkan di daftar Persetujuan<br/>approver level berikutnya]
         F1[Status booking = approved]
@@ -124,6 +154,9 @@ flowchart TD
     end
 
     A1 --> A2
+    DS -- Ya --> LX
+    D1 -- Tidak --> LX
+    LX -- perbaiki input --> A3
     A5 --> L1 --> N1 --> B1
     D2 -- Tolak --> F2
     D2 -- Setujui --> D3{Masih ada level<br/>berikutnya?}
@@ -132,3 +165,5 @@ flowchart TD
     F1 --> L2[(Catat log)] --> E((Selesai))
     F2 --> L2
 ```
+
+</details>

@@ -30,7 +30,8 @@
         <thead class="text-left text-slate-500"><tr><th class="py-1">Kendaraan</th><th>Plat</th><th>Service Terakhir</th><th>Service Berikutnya</th></tr></thead>
         <tbody>
         @forelse($serviceDue as $v)
-            <tr class="border-t"><td class="py-1">{{ $v->name }}</td><td>{{ $v->plate_number }}</td><td>{{ $v->last_service_at?->format('d M Y') }}</td>
+            <tr class="border-t"><td class="py-1">{{ $v->name }}</td>
+                <td>@can('admin')<a href="{{ route('vehicles.show', $v) }}" class="text-emerald-700 hover:underline">{{ $v->plate_number }}</a>@else{{ $v->plate_number }}@endcan</td><td>{{ $v->last_service_at?->format('d M Y') }}</td>
                 <td class="{{ $v->next_service_at->isPast() ? 'text-red-600 font-semibold' : '' }}">{{ $v->next_service_at->format('d M Y') }}</td></tr>
         @empty <tr><td colspan="4" class="py-2 text-slate-500">Tidak ada.</td></tr>
         @endforelse
@@ -40,8 +41,8 @@
 @endsection
 
 @push('scripts')
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
-<script>
+<script type="module">
+const monthly = document.getElementById('monthly'), vehicle = document.getElementById('vehicle');
 new Chart(monthly, {type: 'line', data: {labels: ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],
     datasets: [{label: 'Pemesanan disetujui', data: @json($perMonth), borderColor: '#047857', backgroundColor: '#04785733', fill: true, tension: .3}]}});
 new Chart(vehicle, {type: 'bar', data: {labels: @json($perVehicle->map(fn ($v) => $v->plate_number)),

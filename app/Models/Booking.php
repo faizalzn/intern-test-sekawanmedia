@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Booking extends Model
 {
     protected $guarded = ['id'];
+
     protected $casts = ['start_at' => 'datetime', 'end_at' => 'datetime'];
 
     public function vehicle()

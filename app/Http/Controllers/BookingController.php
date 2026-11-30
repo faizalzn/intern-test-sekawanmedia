@@ -49,15 +49,22 @@ class BookingController extends Controller
 
         $clash = fn ($col) => Booking::where($col, $data[$col])->where('status', '!=', 'rejected')
             ->where('start_at', '<', $data['end_at'])->where('end_at', '>', $data['start_at'])->exists();
-        if ($clash('vehicle_id')) {
-            return back()->withInput()->withErrors(['vehicle_id' => 'Kendaraan sudah dipesan pada rentang waktu tersebut.']);
-        }
-        if ($clash('driver_id')) {
-            return back()->withInput()->withErrors(['driver_id' => 'Driver sudah bertugas pada rentang waktu tersebut.']);
+        $vehicle = Vehicle::find($data['vehicle_id']);
+        if ($vehicle->isServiceOverdue($data['start_at'])) {
+            ActivityLog::record('booking_service_due', "Pemesanan ditolak sistem: {$vehicle->label()} jatuh tempo service {$vehicle->next_service_at->toDateString()} sebelum {$data['start_at']}");
+
+            return back()->withInput()->withErrors(['vehicle_id' => "Kendaraan {$vehicle->plate_number} jatuh tempo service pada {$vehicle->next_service_at->format('d M Y')}. Catat service terlebih dahulu di menu Kendaraan."]);
         }
 
-        $booking = DB::transaction(function () use ($data, $request) {
-            $vehicle = Vehicle::find($data['vehicle_id']);
+        foreach (['vehicle_id' => 'Kendaraan sudah dipesan', 'driver_id' => 'Driver sudah bertugas'] as $col => $msg) {
+            if ($clash($col)) {
+                ActivityLog::record('booking_conflict', "Pemesanan ditolak sistem: $msg pada {$data['start_at']} s/d {$data['end_at']} ($col={$data[$col]})");
+
+                return back()->withInput()->withErrors([$col => "$msg pada rentang waktu tersebut."]);
+            }
+        }
+
+        $booking = DB::transaction(function () use ($data, $request, $vehicle) {
             $booking = Booking::create([
                 ...collect($data)->except('approvers')->all(),
                 'code' => 'BK-'.now()->format('ymd').'-'.strtoupper(substr(uniqid(), -5)),
@@ -67,10 +74,12 @@ class BookingController extends Controller
             foreach (array_values($data['approvers']) as $i => $id) {
                 $booking->approvals()->create(['approver_id' => $id, 'level' => $i + 1]);
             }
+
             return $booking;
         });
 
         ActivityLog::record('booking_created', "Membuat pemesanan {$booking->code} ({$booking->vehicle->plate_number}) dengan ".count($data['approvers']).' level persetujuan');
+
         return redirect()->route('bookings.show', $booking)->with('success', 'Pemesanan berhasil dibuat.');
     }
 
@@ -78,6 +87,7 @@ class BookingController extends Controller
     {
         $booking->load(['vehicle.region', 'driver', 'creator', 'approvals.approver']);
         abort_unless($request->user()->isAdmin() || $booking->approvals->contains('approver_id', $request->user()->id), 403);
+
         return view('bookings.show', compact('booking'));
     }
 }

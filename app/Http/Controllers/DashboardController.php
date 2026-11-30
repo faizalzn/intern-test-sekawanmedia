@@ -12,7 +12,8 @@ class DashboardController extends Controller
     public function __invoke(Request $request)
     {
         $year = (int) $request->input('year', now()->year);
-        $approved = Booking::where('status', 'approved')->whereYear('start_at', $year);
+        $inYear = Booking::whereYear('start_at', $year);
+        $approved = (clone $inYear)->where('status', 'approved');
 
         // Grouping di PHP agar portable (MySQL/SQLite).
         $perMonth = array_fill(1, 12, 0);
@@ -29,8 +30,8 @@ class DashboardController extends Controller
             'perMonth' => array_values($perMonth),
             'perVehicle' => $perVehicle,
             'stats' => [
-                'total' => Booking::whereYear('start_at', $year)->count(),
-                'pending' => Booking::where('status', 'pending')->count(),
+                'total' => (clone $inYear)->count(),
+                'pending' => (clone $inYear)->where('status', 'pending')->count(),
                 'approved' => (clone $approved)->count(),
                 'fuel' => (clone $approved)->sum('fuel_liters'),
             ],

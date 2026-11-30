@@ -19,11 +19,13 @@ class AuthController extends Controller
 
         if (! Auth::attempt($cred, $request->boolean('remember'))) {
             ActivityLog::record('login_failed', "Login gagal untuk {$cred['email']}");
+
             return back()->withErrors(['email' => 'Email atau password salah.'])->onlyInput('email');
         }
 
         $request->session()->regenerate();
         ActivityLog::record('login', 'User login');
+
         return redirect()->intended(route('dashboard'));
     }
 
@@ -33,6 +35,7 @@ class AuthController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+
         return redirect()->route('login');
     }
 }

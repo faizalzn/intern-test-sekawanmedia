@@ -12,4 +12,9 @@ class Driver extends Model
     {
         return $this->belongsTo(Region::class);
     }
+
+    public function bookings()
+    {
+        return $this->hasMany(Booking::class);
+    }
 }

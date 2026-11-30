@@ -12,8 +12,14 @@
     <div class="md:col-span-2"><label for="purpose" class="block text-sm mb-1">Keperluan</label><input id="purpose" name="purpose" value="{{ old('purpose') }}" required class="{{ $in }}"></div>
     <div><label for="vehicle_id" class="block text-sm mb-1">Kendaraan</label>
         <select id="vehicle_id" name="vehicle_id" required class="{{ $in }}"><option value="">— pilih —</option>
-            @foreach($vehicles as $v)<option value="{{ $v->id }}" @selected(old('vehicle_id') == $v->id)>{{ $v->plate_number }} · {{ $v->name }} ({{ str_replace('_', ' ', $v->type) }}, {{ $v->ownership }}) — {{ $v->region->name }}</option>@endforeach
-        </select></div>
+            @foreach($vehicles as $v)
+                <option value="{{ $v->id }}" @selected(old('vehicle_id') == $v->id) @disabled($v->isServiceOverdue())>
+                    {{ $v->label() }} ({{ str_replace('_', ' ', $v->type) }}, {{ $v->ownership }}) — {{ $v->region->name }}
+                    @if($v->isServiceOverdue()) ⛔ lewat jadwal service @elseif($v->isServiceDueSoon()) ⚠ service {{ $v->next_service_at->format('d M') }} @endif
+                </option>
+            @endforeach
+        </select>
+        <p class="text-xs text-slate-500 mt-1">Kendaraan yang melewati jadwal service tidak dapat dipesan sampai service dicatat.</p></div>
     <div><label for="driver_id" class="block text-sm mb-1">Driver</label>
         <select id="driver_id" name="driver_id" required class="{{ $in }}"><option value="">— pilih —</option>
             @foreach($drivers as $d)<option value="{{ $d->id }}" @selected(old('driver_id') == $d->id)>{{ $d->name }}</option>@endforeach

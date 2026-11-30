@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Booking;
 use App\Models\User;
+use App\Models\Vehicle;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -17,6 +18,7 @@ class BookingFlowTest extends TestCase
     {
         [$admin, $spv, $mgr] = ['admin', 'spv', 'manager'];
         $u = fn ($e) => User::where('email', "$e@nikel.test")->first();
+        Vehicle::find(1)->update(['next_service_at' => now()->addYears(2)]); // seed: kendaraan #1 lewat jadwal service
 
         $payload = [
             'employee_name' => 'Pegawai A', 'purpose' => 'Inspeksi', 'destination' => 'Tambang Konawe',
@@ -35,6 +37,7 @@ class BookingFlowTest extends TestCase
 
         // bentrok jadwal kendaraan
         $this->post('/bookings', $payload + ['approvers' => [$u($spv)->id, $u($mgr)->id]])->assertSessionHasErrors('vehicle_id');
+        $this->assertDatabaseHas('activity_logs', ['action' => 'booking_conflict']);
 
         [$l1, $l2] = $b->approvals;
         // level 2 belum bisa sebelum level 1

@@ -39,6 +39,7 @@ class ApprovalController extends Controller
 
         $b = $approval->booking->fresh();
         ActivityLog::record("approval_{$data['decision']}", "Level {$approval->level} {$data['decision']} pemesanan {$b->code}; status booking: {$b->status}");
+
         return back()->with('success', 'Keputusan tersimpan.');
     }
 }

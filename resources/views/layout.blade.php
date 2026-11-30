@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Dashboard') · Pemesanan Kendaraan</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen">
 @auth
@@ -15,7 +15,7 @@
         <label for="nav" class="md:hidden cursor-pointer px-2" aria-label="Menu">☰</label>
         <div class="hidden peer-checked:flex md:flex flex-col md:flex-row w-full md:w-auto gap-1 md:gap-4 text-sm">
             @php($links = ['dashboard' => 'Dashboard', 'bookings.index' => 'Pemesanan', 'approvals.index' => 'Persetujuan'])
-            @can('admin') @php($links += ['reports.index' => 'Laporan', 'logs' => 'Log']) @endcan
+            @can('admin') @php($links += ['vehicles.index' => 'Kendaraan', 'drivers.index' => 'Driver', 'reports.index' => 'Laporan', 'logs' => 'Log']) @endcan
             @foreach($links as $r => $label)
                 <a href="{{ route($r) }}" class="px-2 py-1 rounded {{ request()->routeIs(explode('.', $r)[0].'*') ? 'bg-emerald-950' : 'hover:bg-emerald-700' }}">{{ $label }}</a>
             @endforeach

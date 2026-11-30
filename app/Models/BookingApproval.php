@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class BookingApproval extends Model
 {
     protected $guarded = ['id'];
+
     protected $casts = ['acted_at' => 'datetime'];
 
     public function booking()
