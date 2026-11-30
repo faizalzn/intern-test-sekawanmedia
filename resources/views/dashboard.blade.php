@@ -44,10 +44,14 @@
 <script type="module">
 const monthly = document.getElementById('monthly'), vehicle = document.getElementById('vehicle');
 new Chart(monthly, {type: 'line', data: {labels: @json($monthLabels),
-    datasets: [{label: 'Pemesanan disetujui', data: @json($perMonth), borderColor: '#047857', backgroundColor: '#04785733', fill: true, tension: .3}]}});
+    datasets: [{label: 'Pemesanan disetujui', data: @json($perMonth), borderColor: '#047857', backgroundColor: '#04785733', fill: true, tension: .3}]},
+    options: {scales: {y: {beginAtZero: true, ticks: {precision: 0}}}}});
 new Chart(vehicle, {type: 'bar', data: {labels: @json($perVehicle->map(fn ($v) => $v->plate_number)),
-    datasets: [{label: 'Jumlah pemakaian', data: @json($perVehicle->pluck('bookings_count')), backgroundColor: '#047857'},
+    datasets: [{label: 'Jumlah pemakaian', data: @json($perVehicle->pluck('bookings_count')), backgroundColor: '#047857', yAxisID: 'y'},
                {label: 'BBM (L)', data: @json($perVehicle->map(fn ($v) => (float) $v->bookings_sum_fuel_liters)), backgroundColor: '#f59e0b', yAxisID: 'y1'}]},
-    options: {scales: {y1: {position: 'right', grid: {drawOnChartArea: false}}}}});
+    options: {scales: {
+        y: {beginAtZero: true, ticks: {precision: 0}, title: {display: true, text: 'Pemakaian (kali)'}},
+        y1: {position: 'right', beginAtZero: true, grid: {drawOnChartArea: false}, title: {display: true, text: 'BBM (L)'}},
+    }}});
 </script>
 @endpush

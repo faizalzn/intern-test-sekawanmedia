@@ -57,6 +57,8 @@ Kendaraan **B 1234 NK** sengaja dibuat melewati jadwal service untuk mendemokan 
 
 ## Panduan Penggunaan
 
+> 📘 **Untuk penguji:** [docs/USER_MANUAL.md](docs/USER_MANUAL.md) berisi skenario uji langkah demi langkah (dipetakan ke setiap ketentuan soal) lengkap dengan screenshot.
+
 **Admin**
 1. Login sebagai `admin@nikel.test`.
 2. **Pemesanan → + Pemesanan Baru**: isi pegawai, tujuan, keperluan, kendaraan, driver, waktu, estimasi jarak (opsional; estimasi BBM = jarak / rasio km/L kendaraan).
